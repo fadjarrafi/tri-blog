@@ -10,9 +10,49 @@
 }
 
 .markdown h2 {
-  @apply text-3xl mt-12 mb-4 leading-snug;
+  @apply text-3xl mt-12 mb-4 leading-snug scroll-mt-24;
 }
 
 .markdown h3 {
-  @apply text-2xl mt-8 mb-4 leading-snug;
+  @apply text-2xl mt-8 mb-4 leading-snug scroll-mt-24;
+}
+
+.markdown h4 {
+  @apply text-xl mt-6 mb-3 leading-snug scroll-mt-24;
+}
+
+.markdown a {
+  @apply text-blue-600 dark:text-blue-400 underline;
+}
+
+.markdown code {
+  @apply bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded text-sm;
+}
+
+.markdown pre {
+  @apply bg-neutral-100 dark:bg-neutral-800 p-4 rounded-lg overflow-x-auto my-6;
+}
+
+.markdown pre code {
+  @apply bg-transparent p-0;
+}
+
+.markdown ul {
+  @apply list-disc pl-6;
+}
+
+.markdown ol {
+  @apply list-decimal pl-6;
+}
+
+.markdown li {
+  @apply my-2;
+}
+
+.markdown blockquote {
+  @apply border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic;
+}
+
+.markdown img {
+  @apply max-w-full h-auto rounded-lg my-6;
 }

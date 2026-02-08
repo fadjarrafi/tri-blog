@@ -9,25 +9,33 @@ type Props = {
   coverImage: string;
   date: string;
   author: Author;
+  readingTime: number;
 };
 
-export function PostHeader({ title, coverImage, date, author }: Props) {
+export function PostHeader({ title, coverImage, date, author, readingTime }: Props) {
   return (
     <>
       <PostTitle>{title}</PostTitle>
-      <div className="hidden md:block md:mb-12">
-        <Avatar name={author.name} picture={author.picture} />
+
+      {/* Author info with date and reading time */}
+      <div className="flex items-center gap-4 mb-8 md:mb-12">
+        <img
+          src={author.picture}
+          className="w-12 h-12 rounded-full"
+          alt={author.name}
+        />
+        <div>
+          <div className="text-lg font-bold">{author.name}</div>
+          <div className="text-sm text-neutral-500 dark:text-neutral-400 flex items-center gap-2">
+            <DateFormatter dateString={date} />
+            <span>·</span>
+            <span>{readingTime} min read</span>
+          </div>
+        </div>
       </div>
+
       <div className="mb-8 md:mb-16 sm:mx-0">
         <CoverImage title={title} src={coverImage} />
-      </div>
-      <div className="max-w-2xl mx-auto">
-        <div className="block md:hidden mb-6">
-          <Avatar name={author.name} picture={author.picture} />
-        </div>
-        <div className="mb-6 text-lg">
-          <DateFormatter dateString={date} />
-        </div>
       </div>
     </>
   );

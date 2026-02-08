@@ -1,13 +1,31 @@
 import Link from "next/link";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const Header = () => {
   return (
-    <h2 className="text-2xl md:text-4xl font-bold tracking-tight md:tracking-tighter leading-tight mb-20 mt-8 flex items-center">
-      <Link href="/" className="hover:underline">
-        Blog
+    <nav className="flex items-center justify-between py-16">
+      <Link
+        href="/"
+        className="text-5xl md:text-3xl font-bold tracking-tighter leading-tight"
+      >
+        DIYPROJECTLABS
       </Link>
-      .
-    </h2>
+      <div className="flex items-center gap-6">
+        <Link
+          href="/posts"
+          className="text-xs font-medium tracking-wide uppercase hover:opacity-70 transition-opacity"
+        >
+          ARTICLE
+        </Link>
+        <Link
+          href="/about"
+          className="text-xs font-medium tracking-wide uppercase hover:opacity-70 transition-opacity"
+        >
+          ABOUT ME
+        </Link>
+        <ThemeSwitcher />
+      </div>
+    </nav>
   );
 };
 

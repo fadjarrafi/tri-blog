@@ -5,10 +5,20 @@ import { MoreStories } from "@/app/_components/more-stories";
 import { getAllPosts } from "@/lib/api";
 
 export default function Index() {
-  const allPosts = getAllPosts();
+  const allPosts = getAllPosts("en");
+
+  if (allPosts.length === 0) {
+    return (
+      <main>
+        <Container>
+          <Intro />
+          <p className="text-lg">No posts available.</p>
+        </Container>
+      </main>
+    );
+  }
 
   const heroPost = allPosts[0];
-
   const morePosts = allPosts.slice(1);
 
   return (
@@ -22,6 +32,7 @@ export default function Index() {
           author={heroPost.author}
           slug={heroPost.slug}
           excerpt={heroPost.excerpt}
+          content={heroPost.content}
         />
         {morePosts.length > 0 && <MoreStories posts={morePosts} />}
       </Container>
